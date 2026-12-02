@@ -449,7 +449,7 @@ function line(ms,tot){
   if(ms.length<2)return'';const vs=ms.map(tot);const mx=Math.max(...vs),mn=Math.min(0,...vs);const W=340,H=110;
   const x=i=>i*(W-10)/(ms.length-1)+5,y=v=>H-(v-mn)/(mx-mn||1)*(H-10);
   const p=vs.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
-  return`<svg viewBox="0 0 ${W} ${H+16}" width="100%" style="margin-top:8px"><path d="${p} L${x(vs.length-1)} ${H} L${x(0)} ${H}Z" fill="var(--pri)" opacity=".12"/><path d="${p}" fill="none" stroke="var(--pri)" stroke-width="2"/>${ms.map((k,i)=>(i%3===0&&ms.length-1-i>=2)||i===ms.length-1?`<text x="${x(i)}" y="${H+13}" text-anchor="middle">${+k.slice(5)}/${k.slice(2,4)}</text>`:'').join('')}</svg>`;
+  return`<svg viewBox="0 0 ${W} ${H+16}" width="100%" style="margin-top:8px"><path d="${p} L${x(vs.length-1)} ${H} L${x(0)} ${H}Z" fill="var(--pri)" opacity=".12"/><path d="${p}" fill="none" stroke="var(--pri)" stroke-width="2"/>${ms.map((k,i)=>(i%3===0&&ms.length-1-i>=2)||i===ms.length-1?`<text x="${x(i)}" y="${H+13}" text-anchor="${i===0?'start':i===ms.length-1?'end':'middle'}">${+k.slice(5)}/${k.slice(2,4)}</text>`:'').join('')}</svg>`;
 }
 const LOAI=['Tiền mặt & ngân hàng','Tiết kiệm','Đầu tư','Vàng','Hụi','Cho vay','Nợ'];
 function openUpdate(){

@@ -1,0 +1,7 @@
+node_modules/
+*.csv
+*.xlsx
+data/
+.clasp.json
+backend/
+tools/
